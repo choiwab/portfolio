@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import EmojiEventsOutlinedIcon from '@mui/icons-material/EmojiEventsOutlined';
 import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward';
 import singhacksPhoto from './public/awards/Singhacks Photo.jpeg';
@@ -8,10 +8,6 @@ import aegisLogo from './public/awards/aegis-logo.png';
 import './Awards.css';
 
 const Awards = () => {
-  useEffect(() => {
-    document.title = 'Awards | Jaehyeok Choi';
-  }, []);
-
   return (
     <main className="awards-page">
       <header className="awards-header">

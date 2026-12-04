@@ -24,10 +24,23 @@ const iconSx = {
   '&:hover': { color: '#f5f5f5', backgroundColor: 'rgba(255,255,255,0.06)' },
 };
 
-const ScrollToTop = () => {
+const pageTitles = {
+  '/': 'JaeWorks',
+  '/experience': 'Experience | Jaehyeok Choi',
+  '/projects': 'Projects | Jaehyeok Choi',
+  '/education': 'Education | Jaehyeok Choi',
+  '/extracurriculars': 'Extracurriculars | Jaehyeok Choi',
+  '/awards': 'Awards | Jaehyeok Choi',
+  '/blog': 'Blog | Jaehyeok Choi',
+  '/blog/building-reliable-ai-underwriting': 'Riding the Agentic Wave: Building Pe’ahi | Jaehyeok Choi',
+  '/blog/deep-agents-mcp-harness': 'I Gave the Agent a Harness | Jaehyeok Choi',
+};
+
+const RouteEffects = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
+    document.title = pageTitles[pathname.toLowerCase().replace(/\/+$/, '') || '/'] || 'JaeWorks';
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
@@ -94,7 +107,7 @@ const App = () => {
 
   return (
     <Router>
-      <ScrollToTop />
+      <RouteEffects />
       <div className="app-wrapper">
         <div className="main-content">
           <AppBar position="sticky" elevation={0} sx={{

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import peahiWave from './public/blog/peahi-wave.jpg';
@@ -127,10 +127,6 @@ const InfrastructureDiagram = () => (
 );
 
 const PeahiBlogPost = () => {
-  useEffect(() => {
-    document.title = 'Riding the Agentic Wave: Building Pe’ahi | Jaehyeok Choi';
-  }, []);
-
   return (
     <main className="article-page">
       <article className="blog-article">

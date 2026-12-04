@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import deepAgentsHarness from './public/blog/deep-agents-harness.png';
@@ -126,10 +126,6 @@ const MCPDiagram = () => (
 );
 
 const DeepAgentsBlogPost = () => {
-  useEffect(() => {
-    document.title = 'I Gave the Agent a Harness | Jaehyeok Choi';
-  }, []);
-
   return (
     <main className="article-page">
       <article className="blog-article">

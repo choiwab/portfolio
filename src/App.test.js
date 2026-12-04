@@ -1,10 +1,51 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import App from './App';
 
 jest.mock('./MapComponent', () => () => null);
 jest.mock('./Projects', () => () => null);
 
 window.scrollTo = jest.fn();
+
+beforeEach(() => {
+  window.history.replaceState({}, '', '/');
+  document.title = 'JaeWorks';
+});
+
+test.each([
+  ['/', 'JaeWorks'],
+  ['/experience', 'Experience | Jaehyeok Choi'],
+  ['/projects', 'Projects | Jaehyeok Choi'],
+  ['/education', 'Education | Jaehyeok Choi'],
+  ['/extracurriculars', 'Extracurriculars | Jaehyeok Choi'],
+  ['/awards', 'Awards | Jaehyeok Choi'],
+  ['/blog', 'Blog | Jaehyeok Choi'],
+  ['/blog/building-reliable-ai-underwriting', 'Riding the Agentic Wave: Building Pe’ahi | Jaehyeok Choi'],
+  ['/blog/deep-agents-mcp-harness', 'I Gave the Agent a Harness | Jaehyeok Choi'],
+  ['/Awards/', 'Awards | Jaehyeok Choi'],
+])('sets the title when opening %s directly', (path, title) => {
+  window.history.replaceState({}, '', path);
+  render(<App />);
+  expect(document.title).toBe(title);
+});
+
+test('updates titles when leaving Awards through the menu and browser history', async () => {
+  window.history.replaceState({}, '', '/awards');
+  render(<App />);
+
+  for (const label of ['Experience', 'Projects', 'Education', 'Extracurriculars', 'Blog', 'Home']) {
+    fireEvent.click(await screen.findByRole('button', { name: 'menu' }));
+    fireEvent.click(screen.getByRole('link', { name: label, exact: true }));
+    expect(document.title).toBe(label === 'Home' ? 'JaeWorks' : `${label} | Jaehyeok Choi`);
+
+    window.history.back();
+    await waitFor(() => expect(window.location.pathname).toBe('/awards'));
+    await waitFor(() => expect(document.title).toBe('Awards | Jaehyeok Choi'));
+  }
+
+  window.history.forward();
+  await waitFor(() => expect(window.location.pathname).toBe('/'));
+  await waitFor(() => expect(document.title).toBe('JaeWorks'));
+});
 
 test('renders the portfolio home page', () => {
   render(<App />);

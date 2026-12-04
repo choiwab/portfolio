@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import peahiWave from './public/blog/peahi-wave.jpg';
@@ -6,10 +6,6 @@ import deepAgentsHarness from './public/blog/deep-agents-harness.png';
 import './Blog.css';
 
 const Blog = () => {
-  useEffect(() => {
-    document.title = 'Blog | Jaehyeok Choi';
-  }, []);
-
   return (
     <main className="blog-index">
       <header className="blog-index__header">
