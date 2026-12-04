@@ -34,7 +34,7 @@ const Home = () => {
             <HomeIcon sx={{ fontSize: 40, marginTop: 2, color: 'rgba(255,255,255,0.4)' }} />
           </IconButton>
           <Link to="about" smooth={true} duration={500}>
-            <IconButton className="bounce-arrow">
+            <IconButton className="bounce-arrow" aria-label="Scroll to About Me">
               <ExpandMoreIcon sx={{ fontSize: 50, marginTop: 2, color: 'rgba(255,255,255,0.3)' }} />
             </IconButton>
           </Link>
@@ -59,7 +59,7 @@ const Home = () => {
               {/* I am currently looking for <span style={{ textDecoration: 'underline' }}>Software Engineering</span>, <span style={{ textDecoration: 'underline' }}>Data Science</span>, <span style={{ textDecoration: 'underline' }}>Machine Learning</span> internship for 2025. */}
             </Typography>
             <Link to="fun-facts" smooth={true} duration={500}>
-              <IconButton className="bounce-arrow">
+              <IconButton className="bounce-arrow" aria-label="Scroll to Fun Facts">
                 <ExpandMoreIcon sx={{ fontSize: 50, marginTop: 2, color: 'rgba(255,255,255,0.3)' }} />
               </IconButton>
             </Link>

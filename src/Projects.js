@@ -2,9 +2,10 @@ import React, { useState } from 'react';
 import { Container, Typography, Grid, Paper, Link, List, ListItem, ListItemText, ListItemButton, Box } from '@mui/material';
 import LightbulbIcon from '@mui/icons-material/Lightbulb';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation } from 'swiper/modules';
+import { A11y, Navigation } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
+import 'swiper/css/a11y';
 import eatwise from './public/project logos/Eatwise.jpg';
 import easyread from './public/project logos/easyread.jpg';
 import ufc from './public/project logos/ufc.jpg';
@@ -333,7 +334,7 @@ const Projects = () => {
                   spaceBetween={50}
                   slidesPerView={1}
                   navigation
-                  modules={[Navigation]}
+                  modules={[Navigation, A11y]}
                 >
                   {projects[selectedProject].images.map((image, idx) => (
                     <SwiperSlide key={idx}>

@@ -9,7 +9,7 @@ import Awards from './Awards';
 import Blog from './Blog';
 import PeahiBlogPost from './PeahiBlogPost';
 import DeepAgentsBlogPost from './DeepAgentsBlogPost';
-import { AppBar, Toolbar, IconButton, Drawer, List, ListItem, ListItemButton, ListItemText } from '@mui/material';
+import { AppBar, Toolbar, IconButton, Drawer, List, ListItem, ListItemButton, ListItemText, Container, Typography } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
@@ -40,7 +40,7 @@ const RouteEffects = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    document.title = pageTitles[pathname.toLowerCase().replace(/\/+$/, '') || '/'] || 'JaeWorks';
+    document.title = pageTitles[pathname.toLowerCase().replace(/\/+$/, '') || '/'] || 'Page not found | Jaehyeok Choi';
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;
@@ -115,7 +115,7 @@ const App = () => {
             backdropFilter: 'blur(12px)',
             borderBottom: '1px solid rgba(255,255,255,0.08)',
           }}>
-            <Toolbar sx={{ justifyContent: 'space-between', maxWidth: 1200, width: '100%', mx: 'auto' }}>
+            <Toolbar sx={{ justifyContent: 'space-between', maxWidth: 1200, width: '100%', boxSizing: 'border-box', mx: 'auto' }}>
               <IconButton
                 aria-label="menu"
                 onClick={toggleDrawer(true)}
@@ -159,6 +159,13 @@ const App = () => {
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/building-reliable-ai-underwriting" element={<PeahiBlogPost />} />
             <Route path="/blog/deep-agents-mcp-harness" element={<DeepAgentsBlogPost />} />
+            <Route path="*" element={
+              <Container component="main" sx={{ py: 8, textAlign: 'center' }}>
+                <Typography component="h1" variant="h3" sx={{ mb: 2 }}>Page not found</Typography>
+                <Typography sx={{ mb: 3, color: 'rgba(255,255,255,0.7)' }}>This page doesn’t exist. You can return to the homepage to keep exploring.</Typography>
+                <RouterLink to="/">Back to Home</RouterLink>
+              </Container>
+            } />
           </Routes>
         </div>
         <Footer />

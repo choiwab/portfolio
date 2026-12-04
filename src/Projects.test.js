@@ -5,9 +5,10 @@ jest.mock('swiper/react', () => ({
   Swiper: ({ children }) => <div>{children}</div>,
   SwiperSlide: ({ children }) => <div>{children}</div>,
 }), { virtual: true });
-jest.mock('swiper/modules', () => ({ Navigation: {} }), { virtual: true });
+jest.mock('swiper/modules', () => ({ Navigation: {}, A11y: {} }), { virtual: true });
 jest.mock('swiper/css', () => ({}), { virtual: true });
 jest.mock('swiper/css/navigation', () => ({}), { virtual: true });
+jest.mock('swiper/css/a11y', () => ({}), { virtual: true });
 
 test('shows AegisAI with its demo and accelerator link, then preserves other project links', () => {
   render(<Projects />);

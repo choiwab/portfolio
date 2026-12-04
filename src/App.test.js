@@ -52,6 +52,18 @@ test('renders the portfolio home page', () => {
   expect(screen.getByRole('heading', { name: /welcome to my page/i })).toBeInTheDocument();
 });
 
+test.each(['/missing-page', '/blog/missing-article'])('offers a way home from %s', (path) => {
+  window.history.replaceState({}, '', path);
+  render(<App />);
+
+  expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument();
+  expect(document.title).toBe('Page not found | Jaehyeok Choi');
+  fireEvent.click(screen.getByRole('link', { name: 'Back to Home' }));
+  expect(window.location.pathname).toBe('/');
+  expect(screen.getByRole('heading', { name: /welcome to my page/i })).toBeInTheDocument();
+  expect(document.title).toBe('JaeWorks');
+});
+
 test('renders the Peahi engineering case study', () => {
   window.history.pushState({}, '', '/blog/building-reliable-ai-underwriting');
   render(<App />);
